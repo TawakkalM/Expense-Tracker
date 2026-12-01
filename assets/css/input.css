@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* =====================================================
+   1. TEMA (Design)
+   ===================================================== */
+@theme {
+    /* Warna dasar */
+    --color-brand: #16865b;
+    --color-brand-dark: #006c47;
+    --color-surface: #edf1f9;
+    --color-muted: #747c86;
+
+    /* Pemasukan, pengeluaran, dan info */
+    --color-income: #19875c;
+    --color-income-soft: #deffe5;
+    --color-expense: #ae2d3e;
+    --color-expense-soft: #ffdada;
+    --color-info: #005db7;
+    --color-info-soft: #d6e3ff;
+    --color-active-soft: #bfffda;
+
+    /* Warna bullet kategori pengeluaran */
+    --color-cat-1: #005235;
+    --color-cat-2: #77daa8;
+    --color-cat-3: #db781a;
+    --color-cat-4: #7a1adb;
+    --color-cat-5: #8f9092;
+}
+
+/* =====================================================
+   2. BASE 
+   ===================================================== */
+@layer base {
+    body {
+        @apply bg-surface;
+    }
+
+    button {
+        @apply cursor-pointer;
+    }
+}
+
+/* =====================================================
+   3. COMPONENTS (pola yang dipakai berulang kali)
+   ===================================================== */
+@layer components {
+
+    /* Kotak ikon (logo aplikasi, ikon kartu, foto profil) */
+    .icon-box {
+        @apply flex size-8 shrink-0 items-center justify-center rounded-md;
+    }
+
+    /* --- Tabel Transaksi --- */
+    .tabel-transaksi th {
+        @apply px-6 py-3.5 text-xs font-semibold tracking-wider text-slate-500 uppercase;
+    }
+
+    .tabel-transaksi td {
+        @apply px-6 py-2.5;
+    }
+
+    .tabel-transaksi td:first-child {
+        @apply text-slate-500;
+    }
+
+    .tabel-transaksi td:nth-child(2) {
+        @apply font-semibold text-slate-800;
+    }
+
+    /* Kolom Nominal */
+    .nominal {
+        @apply text-right font-semibold whitespace-nowrap tabular-nums;
+    }
+
+    /* --- Badge (Kategori & Jenis) --- */
+    .badge {
+        @apply inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600;
+    }
+
+    .badge-pengeluaran {
+        @apply bg-rose-50 font-semibold text-rose-500;
+    }
+
+    .badge-pemasukan {
+        @apply bg-emerald-50 font-semibold text-emerald-500;
+    }
+
+    /* --- Tombol Aksi (titik tiga) --- */
+    .btn-aksi {
+        @apply inline-flex items-center justify-center rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600;
+    }
+}
