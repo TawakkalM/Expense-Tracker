@@ -10,7 +10,8 @@
 <body>
     <!-- ============ NAVBAR ============ -->
     <header class="h-14 bg-white px-8 py-1.5">
-        <nav aria-label="Navigasi utama" class="flex h-full items-center justify-between">
+        <!-- Untuk sementara tampilan navbar pada HP hidden dulu, rencana yang tampil (Tulisan Expense Tracker, Hari dan Informasi Pengguna) -->
+        <nav aria-label="Navigasi utama" class="hidden xl:flex h-full items-center justify-between">
             <!-- Navbar Bagian Kiri -->
             <div class="flex items-center">
                 <div class="icon-box mr-2.5 bg-brand">
@@ -44,78 +45,78 @@
     </header>
 
     <!-- ============ MAIN ============ -->
-    <main class="flex flex-col gap-12 p-8">
+    <main class="flex flex-col gap-8 p-4 xl:gap-12 xl:p-8">
 
         <!-- Bagian Heading -->
-        <section id="heading">
-            <div class="flex justify-between">
-                <!-- Kiri: judul halaman -->
+        <section id="heading" class="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+            <!-- Kiri: Judul & Subjudul -->
+            <div>
                 <div class="flex items-center">
                     <h1 class="mr-4 text-2xl font-bold">Dashboard</h1>
-                    <span class="rounded-md bg-active-soft px-2 py-1 text-[10px] font-semibold text-brand">Aktif</span>
+                    <span class="rounded-md bg-active-soft px-2 py-1 text-[0.625rem] font-semibold text-brand">Aktif</span>
                 </div>
+                <p class="mt-1 text-sm xl:text-base text-muted">Ringkasan keuangan pribadi dan evaluasi arus kas bulanan Anda</p>
+            </div>
 
-                <!-- Kanan: pilih bulan + tombol tambah -->
-                <div class="flex gap-2.5">
-                    <div class="flex w-50 items-center justify-around rounded-md bg-white px-1 py-2.5">
-                        <button type="button" aria-label="Bulan sebelumnya" class="text-muted">
-                            <svg class="size-5" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M169.4 297.4C156.9 309.9 156.9 330.2 169.4 342.7L361.4 534.7C373.9 547.2 394.2 547.2 406.7 534.7C419.2 522.2 419.2 501.9 406.7 489.4L237.3 320L406.6 150.6C419.1 138.1 419.1 117.8 406.6 105.3C394.1 92.8 373.8 92.8 361.3 105.3L169.3 297.3z"/></svg>
-                        </button>
-                        <svg class="size-6 text-muted" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M216 64C229.3 64 240 74.7 240 88L240 128L400 128L400 88C400 74.7 410.7 64 424 64C437.3 64 448 74.7 448 88L448 128L480 128C515.3 128 544 156.7 544 192L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 192C96 156.7 124.7 128 160 128L192 128L192 88C192 74.7 202.7 64 216 64zM216 176L160 176C151.2 176 144 183.2 144 192L144 240L496 240L496 192C496 183.2 488.8 176 480 176L216 176zM144 288L144 480C144 488.8 151.2 496 160 496L480 496C488.8 496 496 488.8 496 480L496 288L144 288z"/></svg>
-                        <p class="text-sm">November 2026</p>
-                        <button type="button" aria-label="Bulan berikutnya" class="text-muted">
-                            <svg class="size-5" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z"/></svg>
-                        </button>
-                    </div>
-                    <button type="button" class="flex w-45 items-center justify-around rounded-xl bg-brand px-1 py-2.5 text-sm font-medium text-white">
-                        <svg class="size-5" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z"/></svg>
-                        Tambah Transaksi
+            <!-- Kanan: Pilih bulan + Tombol tambah -->
+            <div class="flex flex-row justify-center gap-2.5">
+                <div class="flex w-fit items-center gap-1.5 rounded-md bg-white px-2.5 py-2.5">
+                    <button type="button" aria-label="Bulan sebelumnya" class="text-muted">
+                        <svg class="size-4 xl:size-5" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M169.4 297.4C156.9 309.9 156.9 330.2 169.4 342.7L361.4 534.7C373.9 547.2 394.2 547.2 406.7 534.7C419.2 522.2 419.2 501.9 406.7 489.4L237.3 320L406.6 150.6C419.1 138.1 419.1 117.8 406.6 105.3C394.1 92.8 373.8 92.8 361.3 105.3L169.3 297.3z"/></svg>
+                    </button>
+                    <svg class="size-5 xl:size-6 text-muted" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M216 64C229.3 64 240 74.7 240 88L240 128L400 128L400 88C400 74.7 410.7 64 424 64C437.3 64 448 74.7 448 88L448 128L480 128C515.3 128 544 156.7 544 192L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 192C96 156.7 124.7 128 160 128L192 128L192 88C192 74.7 202.7 64 216 64zM216 176L160 176C151.2 176 144 183.2 144 192L144 240L496 240L496 192C496 183.2 488.8 176 480 176L216 176zM144 288L144 480C144 488.8 151.2 496 160 496L480 496C488.8 496 496 488.8 496 480L496 288L144 288z"/></svg>
+                    <span class="text-xs xl:text-sm">November 2026</span>
+                    <button type="button" aria-label="Bulan berikutnya" class="text-muted">
+                        <svg class="size-4 xl:size-5" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z"/></svg>
                     </button>
                 </div>
+                <button type="button" class="flex w-fit items-center gap-1.5 rounded-xl bg-brand px-3 py-2.5 font-medium text-white">
+                    <svg class="size-4 xl:size-5" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z"/></svg>
+                    <span class="text-xs xl:text-sm">Tambah Transaksi</span>
+                </button>
             </div>
-            <p class="text-muted">Ringkasan keuangan pribadi dan evaluasi arus kas bulanan Anda</p>
         </section>
 
         <!-- Bagian Summary Cards -->
-        <section id="summaryCards" class="flex items-center justify-between">
+        <section id="summaryCards" class="grid grid-cols-1 gap-3 justify-items-center xl:flex xl:items-center xl:justify-between">
             <h2 class="sr-only">Ringkasan saldo, pemasukan, dan pengeluaran</h2>
 
             <!-- Card 1: Saldo Saat Ini -->
-            <div class="h-40 w-90 rounded-md border-t-3 border-info bg-white px-4 py-5">
+            <div class="w-full max-w-100 xl:w-90 h-40 rounded-md border-t-3 border-info bg-white px-4 py-5">
                 <div class="flex justify-between">
-                    <h3 class="text-sm font-medium text-muted">SALDO SAAT INI</h3>
+                    <h3 class="text-xs xl:text-sm font-medium text-muted">SALDO SAAT INI</h3>
                     <div class="icon-box bg-info-soft">
                         <svg class="size-5 text-[#5291ee]" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M512 176C520.8 176 528 183.2 528 192L528 224L112 224L112 192C112 183.2 119.2 176 128 176L512 176zM528 288L528 448C528 456.8 520.8 464 512 464L128 464C119.2 464 112 456.8 112 448L112 288L528 288zM128 128C92.7 128 64 156.7 64 192L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 192C576 156.7 547.3 128 512 128L128 128zM144 408C144 421.3 154.7 432 168 432L216 432C229.3 432 240 421.3 240 408C240 394.7 229.3 384 216 384L168 384C154.7 384 144 394.7 144 408zM288 408C288 421.3 298.7 432 312 432L376 432C389.3 432 400 421.3 400 408C400 394.7 389.3 384 376 384L312 384C298.7 384 288 394.7 288 408z"/></svg>
                     </div>
                 </div>
-                <p class="mb-3 w-fit rounded-md bg-info-soft px-2 py-0.5 text-xs text-info">Kumulatif Semua Waktu</p>
-                <p class="mb-2 text-2xl font-bold">Rp 4.500.000</p>
+                <p class="xl:mb-3 w-fit rounded-md bg-info-soft px-1 xl:px-2 xl:py-0.5 text-[0.625rem] xl:text-xs text-info">Kumulatif Semua Waktu</p>
+                <p class="mb-2 text-lg xl:text-2xl font-bold">Rp 4.500.000</p>
                 <p class="text-xs">Lorem ipsum dolor sit amet, consectetur..</p>
             </div>
 
             <!-- Card 2: Pemasukan -->
-            <div class="h-40 w-90 rounded-md border-t-3 border-income bg-white px-4 py-5">
+            <div class="w-full max-w-100 xl:w-90 h-40 rounded-md border-t-3 border-income bg-white px-4 py-5">
                 <div class="flex justify-between">
-                    <h3 class="text-sm font-medium text-muted">PEMASUKAN</h3>
+                    <h3 class="text-xs xl:text-sm font-medium text-muted">PEMASUKAN</h3>
                     <div class="icon-box bg-income-soft">
                         <svg class="size-5 text-income" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M297.4 566.6C309.9 579.1 330.2 579.1 342.7 566.6L502.7 406.6C515.2 394.1 515.2 373.8 502.7 361.3C490.2 348.8 469.9 348.8 457.4 361.3L352 466.7L352 96C352 78.3 337.7 64 320 64C302.3 64 288 78.3 288 96L288 466.7L182.6 361.3C170.1 348.8 149.8 348.8 137.3 361.3C124.8 373.8 124.8 394.1 137.3 406.6L297.3 566.6z"/></svg>
                     </div>
                 </div>
-                <p class="mb-3 w-fit rounded-md bg-income-soft px-2 py-0.5 text-xs text-income">November 2026</p>
-                <p class="mb-2 text-2xl font-bold">Rp 6.000.000</p>
+                <p class="xl:mb-3 w-fit rounded-md bg-income-soft px-1 xl:px-2 xl:py-0.5 text-[0.625rem] xl:text-xs text-income">November 2026</p>
+                <p class="mb-2 text-lg xl:text-2xl font-bold">Rp 6.000.000</p>
                 <p class="text-xs">Lorem ipsum dolor sit amet, consectetur..</p>
             </div>
 
             <!-- Card 3: Pengeluaran -->
-            <div class="h-40 w-90 rounded-md border-t-3 border-expense bg-white px-4 py-5">
+            <div class="w-full max-w-100 xl:w-90 h-40 rounded-md border-t-3 border-expense bg-white px-4 py-5">
                 <div class="flex justify-between">
-                    <h3 class="text-sm font-medium text-muted">PENGELUARAN</h3>
+                    <h3 class="text-xs xl:text-sm font-medium text-muted">PENGELUARAN</h3>
                     <div class="icon-box bg-expense-soft">
                         <svg class="size-5 text-expense" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M342.6 73.4C330.1 60.9 309.8 60.9 297.3 73.4L137.3 233.4C124.8 245.9 124.8 266.2 137.3 278.7C149.8 291.2 170.1 291.2 182.6 278.7L288 173.3L288 544C288 561.7 302.3 576 320 576C337.7 576 352 561.7 352 544L352 173.3L457.4 278.7C469.9 291.2 490.2 291.2 502.7 278.7C515.2 266.2 515.2 245.9 502.7 233.4L342.7 73.4z"/></svg>
                     </div>
                 </div>
-                <p class="mb-3 w-fit rounded-md bg-expense-soft px-2 py-0.5 text-xs text-expense">November 2026</p>
-                <p class="mb-2 text-2xl font-bold">Rp 1.500.000</p>
+                <p class="xl:mb-3 w-fit rounded-md bg-expense-soft px-1 xl:px-2 xl:py-0.5 text-[0.625rem] xl:text-xs text-expense">November 2026</p>
+                <p class="mb-2 text-lg xl:text-2xl font-bold">Rp 1.500.000</p>
                 <p class="text-xs">Lorem ipsum dolor sit amet, consectetur..</p>
             </div>
         </section>
@@ -125,12 +126,12 @@
 
             <!-- Pengeluaran per Kategori -->
             <div class="flex flex-col gap-3 rounded-lg bg-white px-4 py-5">
-                <div class="flex items-center justify-between">
+                <div class="flex items-start xl:items-center xl:justify-between">
                     <div class="flex flex-col">
                         <h2 class="text-lg font-medium">Pengeluaran per Kategori</h2>
                         <p class="text-sm text-muted">Distribusi belanja terbesar bulan November 2026</p>
                     </div>
-                    <span class="rounded-md bg-surface px-2 text-xs font-semibold text-muted">5 Kategori</span>
+                    <span class="shrink-0 whitespace-nowrap rounded-md bg-surface px-3 xl:px-2 mt-2 xl:mt-0 text-[0.625rem] xl:text-xs font-semibold text-muted">5 Kategori</span>
                 </div>
 
                 <ul class="flex flex-col gap-3">
@@ -198,12 +199,12 @@
 
             <!-- Ringkasan Finansial -->
             <div class="rounded-lg bg-white px-4 py-5">
-                <div class="mb-5 flex items-center justify-between">
+                <div class="mb-5 flex items-start xl:items-center xl:justify-between">
                     <div class="flex flex-col">
                         <h2 class="text-lg font-medium">Ringkasan Finansial</h2>
                         <p class="text-sm text-muted">Evaluasi arus kas &amp; rasio tabungan</p>
                     </div>
-                    <span class="rounded-md bg-income-soft px-2 text-xs font-semibold text-income">Keuangan Sehat</span>
+                    <span class="shrink-0 whitespace-nowrap rounded-md bg-income-soft px-3 xl:px-2 mt-2 xl:mt-0 text-[0.625rem] xl:text-xs font-semibold text-income">Keuangan Sehat</span>
                 </div>
 
                 <!-- Net Savings -->
@@ -251,15 +252,13 @@
 
         <!-- Bagian Transaksi Terbaru -->
         <section id="transactionHistory" class="rounded-lg bg-white px-4 py-5">
-            <div class="mb-10 flex items-center justify-between">
-                <div class="flex flex-col">
-                    <h2 class="text-lg font-medium">Transaksi Terbaru</h2>
-                    <p class="text-sm text-muted">5 catatan transaksi paling mutakhir pada periode November 2026</p>
-                </div>
-                <a href="./transactions.html" class="flex items-center gap-2 font-medium text-brand-dark">
+            <div class="mb-10 grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1">
+                <h2 class="text-lg font-medium">Transaksi Terbaru</h2>
+                <a href="./transactions.html" class="flex shrink-0 whitespace-nowrap gap-2 text-sm font-medium text-brand-dark xl:row-span-2 xl:text-base">
                     Lihat Semua
                     <svg class="size-5" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z"/></svg>
                 </a>
+                <p class="col-span-2 text-xs text-muted xl:col-span-1 xl:text-sm">5 catatan transaksi paling mutakhir pada periode November 2026</p>
             </div>
 
             <div class="overflow-x-auto rounded-xl border border-slate-200/80 bg-white shadow-sm">
